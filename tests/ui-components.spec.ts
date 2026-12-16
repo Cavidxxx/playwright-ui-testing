@@ -27,7 +27,7 @@ test.describe('Form Layouts Page', () => {
         //extract the value
         const inputValue = await UsingTheGridEmaiInput.inputValue()
 
-        //assertions 
+        //assertions
         await expect(UsingTheGridEmaiInput).toHaveValue('text2@text.com')
         await expect(UsingTheGridEmaiInput).toHaveValue(/text.com/)
     })
@@ -73,11 +73,11 @@ test('Dropdowns', async ({ page }) => {
     await page.locator('.form-group', { hasText: 'Toast type:' }).getByRole('combobox').selectOption('info')
     await expect(page.getByRole('combobox')).toHaveValue('info')
 
-    //custom dropdowns 
+    //custom dropdowns
     await page.locator('.form-group', { hasText: 'Position:' }).locator('nb-select').click()
-    //option 1 
+    //option 1
     //  await page.getByRole('list').getByText('bottom-left').click()
-    // option 2 
+    // option 2
     await page.locator('nb-option', { hasText: 'top-left' }).click()
     await expect(page.locator('.form-group', { hasText: 'Position:' }).locator('nb-select')).toHaveText('top-left')
     //looping through the list
@@ -131,11 +131,11 @@ test('web tables', async ({ page }) => {
     //2. get row by a specific column value
     const tableRowByID = page.getByRole('row').filter({ has: page.getByRole('cell').nth(1).getByText('10') })
     await tableRowByID.locator('.nb-edit').click()
-    await page.locator('tbody').getByPlaceholder('E-mail').fill('zxc@zxc.com')
+    await page.locator('tbody').getByPlaceholder('E-mail').fill('qwe@asd.com')
     await page.locator('tbody').locator('.nb-checkmark').click()
-    await expect(tableRowByID.locator('td').nth(5)).toHaveText('zxc@zxc.com')
+    await expect(tableRowByID.locator('td').nth(5)).toHaveText('qwe@asd.com')
 
-    //3. loop through table rows 
+    //3. loop through table rows
     const ages = ['20', '30', '40', '200']
     for (let age of ages) {
         await page.getByPlaceholder('Age').fill(age)
@@ -191,7 +191,7 @@ test('Sliders', async ({ page }) => {
     })
     await tempGauge.click()
 
-    //2. mouse movement 
+    //2. mouse movement
     const tempBox = page.locator('[tabtitle="Temperature"] ngx-temperature-dragger ')
     await tempBox.scrollIntoViewIfNeeded()
     const box = await tempBox.boundingBox()

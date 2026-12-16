@@ -70,7 +70,7 @@ playwright-ui-testing/
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Cavidxxx/playwright-ui-testing
 cd playwright-ui-testing
 ```
 
@@ -93,14 +93,17 @@ Create `.env` and `.env.qa` files in the project root.
 Add the following variables to each file:
 
 ```env
-URL=your_application_url
+URL=https://playground.bondaracademy.com
 TEST_USER_EMAIL=your_test_email
 TEST_USER_PASSWORD=your_test_password
 ```
 
+The tests are designed specifically for the Bondar Academy Playground. Using a different application URL will cause the tests to fail.
+
+
 The default environment uses `.env`.
 
-To run tests against the QA environment, use the `TEST_ENV=qa` variable.
+To run tests against the QA environment, set `TEST_ENV=qa`.
 
 **Note:** Environment files are excluded from version control. Never commit credentials or sensitive data.
 
@@ -142,6 +145,12 @@ Run Firefox tests:
 npm run test:firefox
 ```
 
+Run mobile-specific test using the iPhone 17 Pro device configuration:
+
+```bash
+npm run test:mobile
+```
+
 ## Test Reports
 
 Playwright generates an HTML report after test execution.
@@ -151,6 +160,12 @@ Open the report:
 ```bash
 npx playwright show-report
 ```
+
+## Project Background
+
+This project was developed as part of a Playwright training course and is based on the demo web application provided for the course.
+
+The automated tests are designed specifically for this application and are not intended to work with arbitrary websites.
 
 ## Author
 

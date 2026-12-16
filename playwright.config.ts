@@ -19,16 +19,19 @@ export default defineConfig({
     video: 'off',
   },
 
-  projects: [ 
+  projects: [
+
     {
       name: 'mobile-test',
-       use: { ...devices['iPhone 17 Pro'] },
+      testMatch: '**/test-mobile.spec.ts',
+      use: { ...devices['iPhone 17 Pro'] },
     },
+
     {
       name: 'page-object-tests',
       testMatch: '*page-object.spec.ts',
     },
-    
+
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },

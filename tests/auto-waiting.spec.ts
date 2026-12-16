@@ -14,7 +14,6 @@ test('Auto-waiting', async ({ page }) => {
     const dialogContainer = page.locator('nb-dialog-container')
     // await dialogContainer.getByRole('button',{name:'Ok'}).click()
     // const dialogHeaderText = await dialogContainer.locator('nb-card-header').textContent()
-
     await dialogContainer.waitFor()
     const dialogHeaderText = await dialogContainer.locator('nb-card-header').allTextContents()
     expect(dialogHeaderText).toContain('Friendly reminder')

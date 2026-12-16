@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker'
 
 
 
-test('Navigate to form layouts page',{tag:'@smoke'}, async ({ pom }) => {
+test('Navigate to form layouts page', { tag: '@smoke' }, async ({ pom }) => {
    await pom.navigateTo.formLayoutsPage()
    await pom.navigateTo.datepickerPage()
    await pom.navigateTo.toasterPage()
@@ -15,7 +15,7 @@ test('Parametrized page object methods', async ({ pom }) => {
    const randomFullName = faker.person.fullName()
    const randomEmail = faker.internet.email({ provider: 'test.com' })
    await pom.navigateTo.formLayoutsPage()
-   await pom.formLayoutsPage.submitUsingTheGridForm(process.env.TEST_USER_EMAIL!,process.env.TEST_USER_PASSWORD!, 'Option 1 ')
+   await pom.formLayoutsPage.submitUsingTheGridForm(process.env.TEST_USER_EMAIL!, process.env.TEST_USER_PASSWORD!, 'Option 1 ')
    // await page.waitForTimeout((500))
    // await page.screenshot({ path: 'screenshots/ formLayoutsPage.png' })
    // const formLayoutsPageBuffer = await page.screenshot()

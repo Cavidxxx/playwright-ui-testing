@@ -9,7 +9,7 @@ test.beforeEach(async ({page}) =>{
 test('Locator Syntax Rules',async ({page})=>{
  //Find by Tag
  page.locator('input')
- 
+
  // Find by ID
 page.locator('#inputEmail1')
 
@@ -58,11 +58,11 @@ test('Locating Parental elements',async ({page}) =>{
 
      await page.locator('nb-card',{hasText : "Using the Grid"}).getByRole('button').click()
      await page.locator('nb-card', {has: page.locator('#inputEmail1')}).getByRole('button').click()
-     await page.locator('nb-card').filter({hasText:"Using the Grid"}).getByRole('button').click() 
+     await page.locator('nb-card').filter({hasText:"Using the Grid"}).getByRole('button').click()
      await page.locator('nb-card')
      .filter({has: page.locator('nb-checkbox')})
      .filter({hasText:('Sign in')})
-     .getByLabel('Email').fill("zxc@zxc.com")
+     .getByLabel('Email').fill("qwe@dsad.com")
      await page.getByText('Using the Grid').locator('..').getByRole('button').click()
 })
 
@@ -71,12 +71,11 @@ test('Reusing Locators',async ({page}) =>{
 
     const basicFormSection =  page.locator('nb-card',{hasText:"Basic form"})
     const basicFromSectionForEmail = basicFormSection.getByLabel('Email')
-    await basicFromSectionForEmail.fill("zxc@zxc.com")
-    await basicFormSection.getByLabel('Password').fill('148822')
+    await basicFromSectionForEmail.fill("qwe@dsad.com")
+    await basicFormSection.getByLabel('Password').fill('122')
     await basicFormSection.locator('nb-checkbox').click()
     await basicFormSection.getByRole('button').click()
-
-    await expect(basicFromSectionForEmail).toHaveValue('zxc@zxc.com')
+    await expect(basicFromSectionForEmail).toHaveValue('qwe@dsad.com')
 
 })
 
@@ -99,7 +98,7 @@ const emailFieldvalue = await emailField.inputValue()
 console.log(emailFieldvalue)
 
 //extract attribute value
-const emailplaceholder = await emailField.getAttribute('placeholder') 
+const emailplaceholder = await emailField.getAttribute('placeholder')
 console.log(emailplaceholder)
 })
 
@@ -107,7 +106,7 @@ console.log(emailplaceholder)
 test('Assertions', async({page})=> {
 
 const basicFormSectionButton =  page.locator('nb-card',{hasText:"Basic form"}).getByRole('button')
- //Generic Assertions 
+ //Generic Assertions
 
 const value = 5
 expect(value).toEqual(5)
@@ -126,6 +125,7 @@ await basicFormSectionButton.click()
 })
 
 test('Generated test',async({page})=>{
+
     await page.getByRole('textbox', { name: 'Email address' }).fill('test@test.com')
 
 })
